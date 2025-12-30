@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhancing Our Food Future: Crop Variety Improvement</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Azeret+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* --- 1. RESET & BASE --- */
+        :root {
+            --primary: #2e7d32;
+            --primary-dark: #1b5e20;
+            --accent: #43a047;
+            --bg-color: #e8f5e9;
+            --text-dark: #1b3a23;
+            --text-light: #4a5d50;
+            --white: #ffffff;
+            --slide-width: 1280px;
+            --slide-height: 720px;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            background-color: #111; /* Dark background for presentation mode */
+            font-family: 'Poppins', sans-serif;
+        }
+
+        *, *::before, *::after {
+            box-sizing: inherit;
+        }
+
+        /* --- 2. PRESENTATION STAGE --- */
+        #app-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* The scaling wrapper ensures slides fit any screen */
+        #scaler {
+            width: var(--slide-width);
+            height: var(--slide-height);
+            position: relative;
+            transform-origin: center center;
+            box-shadow: 0 0 50px rgba(0,0,0,0.5);
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            background-color: var(--white);
+            border-radius: 24px; /* Rounded corners for the slide itself */
+            overflow: hidden;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+            transform: scale(0.95) translateY(20px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 50px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1) translateY(0);
+            z-index: 10;
+        }
+
+        /* --- 3. COMMON TYPOGRAPHY & ELEMENTS --- */
+        h1, h2, h3, h4 {
+            color: var(--primary);
+            font-weight: 700;
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        p, li, td, th {
+            color: var(--text-light);
+            font-size: 1.25rem; /* ~20px */
+            line-height: 1.6;
+        }
+
+        .slide-title {
+            font-size: 3.25rem; /* ~52px */
+            margin-bottom: 40px;
+            position: relative;
+            padding-bottom: 20px;
+            color: var(--primary);
+            opacity: 0; /* For animation */
+            transform: translateY(-20px);
+            animation: none;
+        }
+
+        .slide.active .slide-title {
+            animation: fadeSlideDown 0.8s forwards 0.3s;
+        }
+
+        .slide-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100px;
+            height: 6px;
+            background: linear-gradient(90deg, var(--accent), #a5d6a7);
+            border-radius: 3px;
+        }
+
+        /* Animations */
+        @keyframes fadeSlideDown {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes fadeSlideUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(1.1); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .content-area {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .slide.active .content-area {
+            animation: fadeSlideUp 0.8s forwards 0.5s;
+        }
+
+        /* --- 4. LAYOUT UTILITIES --- */
+        .two-column {
+            display: flex;
+            gap: 60px;
+            width: 100%;
+            height: 100%;
+            align-items: center;
+        }
+        
+        .two-column > div {
+            flex: 1;
+        }
+
+        .image-wrapper {
+            border-radius: 20px;
+            overflow: hidden;
+            width: 100%;
+            height: 400px;
+            box-shadow: 0 15px 35px rgba(46, 125, 50, 0.2);
+            position: relative;
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .slide.active .image-wrapper img {
+            transform: scale(1.05); /* Subtle zoom on active */
+        }
+
+        /* --- 5. SPECIFIC SLIDE STYLES --- */
+
+        /* Full BG Image Slides */
+        .full-bg-image {
+            background-size: cover;
+            background-position: center;
+            padding: 0 !important; /* Reset padding */
+        }
+
+        .full-bg-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 1;
+        }
+
+        .full-bg-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: white;
+            max-width: 900px;
+            margin: auto;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            padding: 60px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+            transform: translateY(30px);
+            opacity: 0;
+        }
+
+        .slide.active .full-bg-content {
+            animation: fadeSlideUp 1s forwards 0.3s;
+        }
+
+        .full-bg-content h1 {
+            font-size: 5rem;
+            color: white;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            margin-bottom: 10px;
+        }
+
+        .full-bg-content p {
+            color: #f1f8e9;
+        }
+        
+        /* Lists */
+        .styled-list ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .styled-list li {
+            padding-left: 50px;
+            position: relative;
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+        }
+
+        .styled-list li::before {
+            content: '\f058';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            top: 4px;
+            color: var(--accent);
+            font-size: 1.6rem;
+        }
+
+        /* Tiles */
+        .tiled-content {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .tile {
+            background: #f9fbe7;
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            flex: 1;
+            border: 1px solid #c8e6c9;
+            transition: transform 0.3s ease;
+        }
+        
+        .tile:hover {
+            transform: translateY(-10px);
+            background: white;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .tile .icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #66bb6a, #2e7d32);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 15px;
+            font-size: 30px;
+            color: white;
+            box-shadow: 0 5px 15px rgba(46, 125, 50, 0.3);
+        }
+
+        /* Image Tiles (Methods) */
+        .tiled-images-container {
+            display: flex;
+            gap: 30px;
+            height: 450px;
+        }
+
+        .method-card {
+            flex: 1;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .method-card img {
+            height: 250px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .method-card .info {
+            padding: 20px;
+            text-align: center;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border: 1px solid #e8f5e9;
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+            padding: 20px;
+            text-align: left;
+        }
+
+        td {
+            padding: 18px 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background-color: #f1f8e9;
+        }
+
+        /* Factors Grid */
+        .factors-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .factor-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid var(--accent);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        /* Thank You Slide */
+        .thank-you-slide {
+            background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%);
+            color: white;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .thank-you-slide h2 {
+            font-size: 8rem;
+            color: white;
+            margin-bottom: 20px;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        /* --- 6. CONTROLS --- */
+        .controls {
+            position: absolute;
+            bottom: 30px;
+            right: 40px;
+            display: flex;
+            gap: 15px;
+            z-index: 100;
+        }
+
+        .control-btn {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.2s ease;
+            display: grid;
+            place-items: center;
+        }
+        
+        /* Dark controls for light slides */
+        body.light-controls .control-btn {
+            background: rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            color: var(--primary);
+        }
+        
+        body.light-controls .control-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .control-btn:hover {
+            background: white;
+            color: var(--primary);
+            transform: scale(1.1);
+        }
+
+        .progress-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 6px;
+            background: rgba(255,255,255,0.2);
+            width: 100%;
+            z-index: 100;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--accent);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .slide-counter {
+            position: absolute;
+            bottom: 30px;
+            left: 40px;
+            font-size: 1.2rem;
+            color: white;
+            font-family: 'Azeret Mono', monospace;
+            opacity: 0.7;
+            z-index: 100;
+        }
+        
+        body.light-controls .slide-counter {
+            color: var(--primary-dark);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="app-container">
+        <div id="scaler">
+            
+            <div class="slide full-bg-image active" style="background-image: url('https://images.unsplash.com/photo-1625246333195-78d9c38ad449?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');">
+                <div class="full-bg-content">
+                    <h1>Enhancing Our Food Future</h1>
+                    <p style="font-family: 'Azeret Mono', monospace; letter-spacing: 2px; margin-bottom: 20px;">CROP VARIETY IMPROVEMENT</p>
+                    <p>Science meets agriculture to secure our food supply.</p>
+                    <div style="margin-top: 40px; font-weight: 600;">Developed by Srushti</div>
+                </div>
+            </div>
+
+            <div class="slide">
+                <h2 class="slide-title">Why Food Matters</h2>
+                <div class="content-area two-column">
+                    <div>
+                        <p>Food is the fuel for our existence. It enables us to live healthy, active lives by providing:</p>
+                        <div class="styled-list">
+                            <ul>
+                                <li><strong>Energy:</strong> Calories needed for daily activities.</li>
+                                <li><strong>Growth:</strong> Physical development and tissue repair.</li>
+                                <li><strong>Health:</strong> Essential nutrients to prevent disease.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-1.2.1&auto=format&fit=crop&w=1080&q=80" alt="Healthy Food">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide">
+                <h2 class="slide-title">Essential Nutrients</h2>
+                <div class="content-area">
+                    <div class="tiled-content">
+                        <div class="tile">
+                            <div class="icon"><i class="fa-solid fa-wheat-awn"></i></div>
+                            <h3>Carbs</h3>
+                            <p>Grains, Rice</p>
+                        </div>
+                        <div class="tile">
+                            <div class="icon"><i class="fa-solid fa-droplet"></i></div>
+                            <h3>Fats</h3>
+                            <p>Oils, Nuts</p>
+                        </div>
+                        <div class="tile">
+                            <div class="icon"><i class="fa-solid fa-apple-whole"></i></div>
+                            <h3>Vitamins</h3>
+                            <p>Fruits, Veg</p>
+                        </div>
+                    </div>
+                    <div class="tiled-content" style="margin-top: 30px;">
+                        <div class="tile">
+                            <div class="icon"><i class="fa-solid fa-gem"></i></div>
+                            <h3>Minerals</h3>
+                            <p>Calcium, Iron</p>
+                        </div>
+                        <div class="tile">
+                            <div class="icon"><i class="fa-solid fa-glass-water"></i></div>
+                            <h3>Water</h3>
+                            <p>Hydration</p>
+                        </div>
+                        <div class="tile">
+                            <div class="icon"><i class="fa-solid fa-fish"></i></div>
+                            <h3>Proteins</h3>
+                            <p>Meat, Legumes</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide">
+                <h2 class="slide-title">What is Crop Improvement?</h2>
+                <div class="content-area two-column">
+                    <div>
+                        <div class="image-wrapper" style="border-radius: 50%; width: 450px; height: 450px; margin: 0 auto; border: 10px solid white;">
+                            <img src="https://images.unsplash.com/photo-1581093588401-fbb62a02f120?ixlib=rb-1.2.1&auto=format&fit=crop&w=1080&q=80" alt="Lab Research">
+                        </div>
+                    </div>
+                    <div>
+                        <p style="font-size: 1.5rem; font-weight: 600; color: var(--primary);">Science & Nature Combined</p>
+                        <p>Developing better varieties of crops with desirable characteristics using scientific methods. It focuses on:</p>
+                        <div class="styled-list">
+                            <ul>
+                                <li>Higher Yields</li>
+                                <li>Disease Resistance</li>
+                                <li>Better Resource Management</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide">
+                <h2 class="slide-title">Objectives of Improvement</h2>
+                <div class="content-area two-column">
+                    <div>
+                        <div class="styled-list">
+                            <ul>
+                                <li><strong>Higher Yields:</strong> More production per acre.</li>
+                                <li><strong>Better Quality:</strong> Improved taste & nutrition.</li>
+                                <li><strong>Biotic Resistance:</strong> Immunity to pests.</li>
+                                <li><strong>Abiotic Tolerance:</strong> Resilience to drought/heat.</li>
+                                <li><strong>Shorter Maturity:</strong> Faster harvest cycles.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?ixlib=rb-1.2.1&auto=format&fit=crop&w=1080&q=80" alt="Wheat Field">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide">
+                <h2 class="slide-title">Key Methods</h2>
+                <div class="content-area tiled-images-container">
+                    <div class="method-card">
+                        <img src="https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Hybridisation">
+                        <div class="info">
+                            <h3>Hybridisation</h3>
+                            <p>Combining traits from diff varieties.</p>
+                        </div>
+                    </div>
+                    <div class="method-card">
+                        <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Genetics">
+                        <div class="info">
+                            <h3>Genetic Engineering</h3>
+                            <p>Direct introduction of desired genes.</p>
+                        </div>
+                    </div>
+                    <div class="method-card">
+                        <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Selection">
+                        <div class="info">
+                            <h3>Selection</h3>
+                            <p>Choosing best plants to breed.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" style="padding: 0; display: flex; flex-direction: row;">
+                <div style="flex: 1; padding: 60px; display: flex; flex-direction: column; justify-content: center; background: #f1f8e9;">
+                    <h2 class="slide-title" style="margin-bottom: 30px;">Deep Dive:<br>Hybridisation</h2>
+                    <p><strong>What is it?</strong><br>The crossing of two genetically different plants to combine their best traits (e.g., high yield + disease resistance) into a new offspring.</p>
+                    <p style="margin-top: 20px;"><strong>The Goal:</strong><br>To create "Hybrid Vigor"—where the offspring performs significantly better than either parent.</p>
+                </div>
+                <div style="flex: 1;">
+                    <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=1080&q=80" style="width: 100%; height: 100%; object-fit: cover;" alt="Green Fields">
+                </div>
+            </div>
+
+            <div class="slide">
+                <h2 class="slide-title">Types of Hybridisation</h2>
+                <div class="content-area two-column">
+                    <div style="flex: 2;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Type</th>
+                                    <th>Definition</th>
+                                    <th>Example</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Inter-varietal</strong></td>
+                                    <td>Between two different varieties.</td>
+                                    <td>Hybrid Maize</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Inter-specific</strong></td>
+                                    <td>Between species of same genus.</td>
+                                    <td>Modern Wheat</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Inter-generic</strong></td>
+                                    <td>Between species of diff genera.</td>
+                                    <td>Pomato</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div style="flex: 1;">
+                        <div class="image-wrapper" style="height: 350px;">
+                            <img src="https://images.unsplash.com/photo-1551754655-cd27e38d2076?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Corn">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide">
+                <h2 class="slide-title">Breeding Process</h2>
+                <div class="content-area two-column">
+                    <div>
+                        <p>Plant breeding is the art and science of changing plant traits.</p>
+                        <div class="styled-list">
+                            <ul>
+                                <li><strong>1. Identify:</strong> Find superior parents.</li>
+                                <li><strong>2. Cross:</strong> Hybridise to mix genetics.</li>
+                                <li><strong>3. Select:</strong> Choose best progeny.</li>
+                                <li><strong>4. Stabilize:</strong> Create pure lines.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Plant Breeding">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide">
+                <h2 class="slide-title">Influence Factors</h2>
+                <div class="content-area factors-grid">
+                    <div class="factor-card">
+                        <h3>Higher Yield</h3>
+                        <p>Increase production per area.</p>
+                    </div>
+                    <div class="factor-card">
+                        <h3>Quality</h3>
+                        <p>Better nutrition & taste.</p>
+                    </div>
+                    <div class="factor-card">
+                        <h3>Biotic Resist</h3>
+                        <p>Pest & disease immunity.</p>
+                    </div>
+                    <div class="factor-card">
+                        <h3>Abiotic Resist</h3>
+                        <p>Drought & heat tolerance.</p>
+                    </div>
+                    <div class="factor-card">
+                        <h3>Maturity</h3>
+                        <p>Faster harvest cycles.</p>
+                    </div>
+                    <div class="factor-card">
+                        <h3>Adaptability</h3>
+                        <p>Thrive in diverse climates.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide full-bg-image" style="background-image: url('https://images.unsplash.com/photo-1492496913980-501348b61469?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');">
+                <div class="full-bg-content">
+                    <h2>The Future of Agriculture</h2>
+                    <p style="font-size: 1.5rem; margin-top: 30px;">Crop improvement secures food for future generations, promotes sustainable practices, and protects our planet.</p>
+                </div>
+            </div>
+
+            <div class="slide thank-you-slide">
+                <div class="content-area">
+                    <h2>Thank You!</h2>
+                    <p>Wishing you success in your studies.</p>
+                    <div style="margin-top: 40px;">
+                        <i class="fa-solid fa-seedling" style="font-size: 40px; color: #a5d6a7;"></i>
+                    </div>
+                </div>
+            </div>
+
+        </div> <div class="slide-counter"><span id="current-slide">1</span> / <span id="total-slides">12</span></div>
+        
+        <div class="controls">
+            <button class="control-btn" onclick="prevSlide()"><i class="fa-solid fa-chevron-left"></i></button>
+            <button class="control-btn" onclick="nextSlide()"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+
+    </div>
+
+    <script>
+        // --- LOGIC FOR SLIDESHOW ---
+        let currentIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const progressFill = document.getElementById('progress-fill');
+        const currentCounter = document.getElementById('current-slide');
+        const totalCounter = document.getElementById('total-slides');
+        
+        totalCounter.innerText = totalSlides;
+
+        function updateSlide() {
+            // Update Slide Classes
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active');
+                if (index === currentIndex) {
+                    slide.classList.add('active');
+                    
+                    // Check if slide is dark or light to adjust controls color
+                    const isDarkSlide = slide.classList.contains('full-bg-image') || slide.classList.contains('thank-you-slide');
+                    if (isDarkSlide) {
+                        document.body.classList.remove('light-controls');
+                    } else {
+                        document.body.classList.add('light-controls');
+                    }
+                }
+            });
+
+            // Update Progress
+            const percentage = ((currentIndex + 1) / totalSlides) * 100;
+            progressFill.style.width = percentage + '%';
+            
+            // Update Counter
+            currentCounter.innerText = currentIndex + 1;
+        }
+
+        function nextSlide() {
+            if (currentIndex < totalSlides - 1) {
+                currentIndex++;
+                updateSlide();
+            }
+        }
+
+        function prevSlide() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                updateSlide();
+            }
+        }
+
+        // --- KEYBOARD CONTROLS ---
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            } else if (e.key.toLowerCase() === 'f') {
+                toggleFullScreen();
+            }
+        });
+
+        function toggleFullScreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen();
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
+        }
+
+        // --- RESPONSIVE SCALING ---
+        // Keeps the 1280x720 aspect ratio but fits it to the window
+        const scaler = document.getElementById('scaler');
+        const baseWidth = 1280;
+        const baseHeight = 720;
+
+        function resizePresentation() {
+            const winWidth = window.innerWidth;
+            const winHeight = window.innerHeight;
+            
+            const scaleX = winWidth / baseWidth;
+            const scaleY = winHeight / baseHeight;
+            
+            // Scale to fit whichever dimension is smaller (contain)
+            const scale = Math.min(scaleX, scaleY); // * 0.95 for a little margin if desired
+            
+            scaler.style.transform = `scale(${scale})`;
+        }
+
+        window.addEventListener('resize', resizePresentation);
+        
+        // Init
+        resizePresentation();
+        updateSlide();
+
+    </script>
+</body>
+</html>
