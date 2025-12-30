@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhancing Our Food Future: Crop Variety Improvement</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Azeret+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+/* 1. THE SETUP */
+html, body, * {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #e8f5e9;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  color: #1b3a23;
+  font-family: 'Poppins', sans-serif;
+}
+
+.slide-container {
+  align-items: center;
+  background-color: #ffffff;
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  height: 720px;
+  justify-content: center;
+  overflow: hidden;
+  padding: 50px;
+  position: relative;
+  width: 1280px;
+}
+
+/* 1.1 BACKGROUND STYLING */
+.slide-container::before {
+  content: '';
+  height: 100%;
+  left: 0;
+  position: absolute;
+  top: 0;
+  width: 100%;
+  z-index: 0;
+}
+
+.slide-container > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* 2. TYPOGRAPHY */
+h1, h2, h3, h4 {
+  color: #2e7d32;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0;
+}
+
+p, li, td, th {
+  color: #4a5d50;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.slide-title {
+  font-size: 52px;
+  margin-bottom: 40px;
+  text-align: left;
+  width: 100%;
+  position: relative;
+  padding-bottom: 20px;
+}
+
+.slide-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100px;
+  height: 6px;
+  background: linear-gradient(90deg, #43a047, #a5d6a7);
+  border-radius: 3px;
+}
+
+/* 3. LAYOUTS */
+
+/* Full Background Image */
+.full-bg-image {
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.full-bg-image::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4); /* Darker overlay for text readability */
+  z-index: 0;
+}
+
+.full-bg-image .overlay {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  padding: 60px 80px;
+  border-radius: 30px;
+  text-align: center;
+  max-width: 900px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+.full-bg-image h1 {
+  font-size: 80px;
+  color: #ffffff;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  margin-bottom: 10px;
+}
+
+.full-bg-image .subtitle {
+  font-family: 'Azeret Mono', monospace;
+  font-size: 26px;
+  color: #c8e6c9;
+  letter-spacing: 1px;
+  margin-bottom: 30px;
+}
+
+.full-bg-image p {
+  color: #f1f8e9;
+  font-size: 22px;
+}
+
+.full-bg-image .author {
+  color: #e8f5e9;
+  margin-top: 40px;
+  font-weight: 600;
+  font-size: 18px;
+}
+
+/* Content Area */
+.content-area {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  justify-content: center;
+  width: 100%;
+}
+
+/* Two Column */
+.two-column {
+  display: flex;
+  gap: 60px;
+  width: 100%;
+  align-items: center;
+  height: 100%;
+}
+
+.two-column > div {
+  flex: 1;
+}
+
+/* Image Wrapper Styling */
+.image-wrapper {
+  border-radius: 24px;
+  overflow: hidden;
+  height: 450px;
+  width: 100%;
+  box-shadow: 0 12px 24px rgba(46, 125, 50, 0.15);
+  position: relative;
+}
+
+.image-wrapper img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+/* Rounded Image Layout */
+.rounded-image-layout .image-wrapper {
+  border-radius: 50%;
+  height: 400px;
+  width: 400px;
+  margin: 0 auto;
+  border: 8px solid #ffffff;
+  box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+}
+
+/* Tiled Content (Icons) */
+.tiled-content {
+  display: flex;
+  gap: 30px;
+  width: 100%;
+  justify-content: center;
+}
+
+.tile {
+  background-color: #f1f8e9;
+  border-radius: 20px;
+  padding: 30px;
+  flex: 1;
+  text-align: center;
+  border: 1px solid #c8e6c9;
+  transition: transform 0.3s ease;
+}
+
+.tile:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(46, 125, 50, 0.1);
+}
+
+.tile .icon {
+  background: linear-gradient(135deg, #66bb6a, #43a047);
+  color: white;
+  border-radius: 50%;
+  width: 80px;
+  height: 80px;
+  display: grid;
+  place-items: center;
+  font-size: 32px;
+  margin: 0 auto 20px auto;
+  box-shadow: 0 8px 16px rgba(67, 160, 71, 0.3);
+}
+
+/* Tiled Images (Methods) */
+.tiled-images-container {
+  display: flex;
+  gap: 30px;
+  width: 100%;
+  height: 500px;
+}
+
+.image-tile {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease;
+}
+
+.image-tile:hover {
+  transform: translateY(-5px);
+}
+
+.image-tile .image-wrapper {
+  height: 280px;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.image-tile .tile-content {
+  padding: 25px;
+  text-align: center;
+  background: #fafafa;
+  flex-grow: 1;
+}
+
+/* Bleed Image Layout */
+.slide-container.bleed-image-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 0;
+  gap: 0;
+}
+
+.bleed-image-layout .content-container {
+  padding: 80px;
+  background-color: #f9fbe7; /* Light lime bg */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.bleed-image-layout .image-container {
+  height: 100%;
+  width: 100%;
+}
+
+.bleed-image-layout .image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Table Layout */
+.table-layout {
+  display: flex;
+  gap: 40px;
+  align-items: start;
+}
+
+.table-layout table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background-color: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  border: 1px solid #e8f5e9;
+}
+
+.table-layout th, .table-layout td {
+  padding: 24px 30px;
+  text-align: left;
+  border-bottom: 1px solid #f1f8e9;
+}
+
+.table-layout th {
+  background-color: #2e7d32;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.table-layout tr:hover td {
+  background-color: #f9fbe7;
+}
+
+/* Factors Grid (Slide 10) */
+.factors-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  width: 100%;
+  margin-top: 20px;
+}
+
+.factor-card {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 16px;
+  border-left: 6px solid #43a047;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+.factor-card h3 {
+  font-size: 20px;
+  margin-bottom: 8px;
+  color: #2e7d32;
+}
+
+.factor-card p {
+  font-size: 16px;
+  color: #555;
+  margin: 0;
+}
+
+/* List Styling */
+.styled-list ul {
+  list-style: none;
+  padding: 0;
+}
+
+.styled-list li {
+  padding-left: 50px;
+  position: relative;
+  margin-bottom: 24px;
+  font-size: 22px;
+}
+
+.styled-list li::before {
+  content: '\f058'; /* Check circle */
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 900;
+  position: absolute;
+  left: 0;
+  top: 4px;
+  color: #43a047;
+  font-size: 26px;
+}
+
+.styled-list li strong {
+  color: #2e7d32;
+  font-weight: 600;
+}
+
+/* Thank You */
+.thank-you-slide {
+  background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+  color: white;
+  text-align: center;
+}
+
+.thank-you-slide h2 {
+  color: white;
+  font-size: 90px;
+  margin-bottom: 20px;
+}
+
+.thank-you-slide p {
+  color: #c8e6c9;
+  font-size: 24px;
+}
+
+.thank-you-slide .contact {
+  margin-top: 50px;
+  padding: 20px 40px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 50px;
+  display: inline-block;
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(255,255,255,0.2);
+}
+    </style>
+</head>
+<body>
+
+<!-- Slide 1: Title Slide -->
+<div class="slide-container full-bg-image" id="slide1" style="background-image: url('https://images.unsplash.com/photo-1625246333195-78d9c38ad449?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');">
+    <div class="overlay">
+        <h1>Enhancing Our Food Future</h1>
+        <p class="subtitle">CROP VARIETY IMPROVEMENT</p>
+        <p>A journey where science meets agriculture to secure our food supply and nourish communities worldwide.</p>
+        <div class="author">Developed by Srushti</div>
+    </div>
+</div>
+
+<!-- Slide 2: Why Food Matters -->
+<div class="slide-container" id="slide2">
+    <h2 class="slide-title">Why Food Matters</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div>
+                <p>Food is the fuel for our existence. It is essential for the growth, repair, and maintenance of our bodies, enabling us to live healthy, active lives.</p>
+                <div class="styled-list">
+                    <ul>
+                        <li><strong>Energy:</strong> Provides the calories needed for daily activities.</li>
+                        <li><strong>Growth:</strong> Supports physical development and tissue repair.</li>
+                        <li><strong>Health:</strong> Essential nutrients prevent disease and ensure survival.</li>
+                    </ul>
+                </div>
+            </div>
+            <div>
+                <div class="image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-1.2.1&auto=format&fit=crop&w=1080&q=80" alt="Fresh healthy food layout">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 3: Types of Nutrients -->
+<div class="slide-container" id="slide3">
+    <h2 class="slide-title">Essential Nutrients</h2>
+    <div class="content-area">
+        <div class="tiled-content">
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-wheat-awn"></i></div>
+                <h3>Carbohydrates</h3>
+                <p>Whole grains, rice, fruits</p>
+            </div>
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-droplet"></i></div>
+                <h3>Fats</h3>
+                <p>Oils, nuts, seeds, butter</p>
+            </div>
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-apple-whole"></i></div>
+                <h3>Vitamins</h3>
+                <p>Fruits, vegetables</p>
+            </div>
+        </div>
+        <div class="tiled-content" style="margin-top: 30px;">
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-gem"></i></div>
+                <h3>Minerals</h3>
+                <p>Calcium, Iron, Potassium</p>
+            </div>
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-glass-water"></i></div>
+                <h3>Water</h3>
+                <p>Hydration & Transport</p>
+            </div>
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-fish"></i></div>
+                <h3>Proteins</h3>
+                <p>Meat, fish, legumes</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 4: Definition -->
+<div class="slide-container" id="slide4">
+    <h2 class="slide-title">What is Crop Variety Improvement?</h2>
+    <div class="content-area">
+        <div class="two-column rounded-image-layout">
+            <div>
+                <div class="image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1581093588401-fbb62a02f120?ixlib=rb-1.2.1&auto=format&fit=crop&w=1080&q=80" alt="Botanist in laboratory">
+                </div>
+            </div>
+            <div>
+                <p style="font-size: 24px; margin-bottom: 20px;"><strong>The Intersection of Science & Nature</strong></p>
+                <p>Crop variety improvement means developing better varieties of crops with desirable characteristics using scientific methods. It focuses on:</p>
+                <ul style="margin-top: 20px; padding-left: 20px; line-height: 2;">
+                    <li>Developing varieties with <strong>higher yield</strong>.</li>
+                    <li>Enhancing <strong>useful traits</strong> like disease resistance.</li>
+                    <li>Better <strong>resource management</strong>.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 5: Objectives -->
+<div class="slide-container" id="slide5">
+    <h2 class="slide-title">Objectives of Improvement</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div>
+                <div class="styled-list">
+                    <ul>
+                        <li><strong>Higher Yields:</strong> Increasing production per acre.</li>
+                        <li><strong>Better Quality:</strong> Enhancing taste & nutrition.</li>
+                        <li><strong>Biotic Resistance:</strong> Immunity to pests & disease.</li>
+                        <li><strong>Abiotic Tolerance:</strong> Resilience to drought & heat.</li>
+                        <li><strong>Shorter Maturity:</strong> Faster harvest cycles.</li>
+                    </ul>
+                </div>
+            </div>
+            <div>
+                <div class="image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?ixlib=rb-1.2.1&auto=format&fit=crop&w=1080&q=80" alt="Golden wheat field close up">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 6: Methods Overview -->
+<div class="slide-container" id="slide6">
+    <h2 class="slide-title">Key Methods for Improvement</h2>
+    <div class="content-area">
+        <div class="tiled-images-container">
+            <div class="image-tile">
+                <div class="image-wrapper"><img src="https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="DNA Structure"></div>
+                <div class="tile-content">
+                    <h3>Hybridisation</h3>
+                    <p>Combining traits from two different varieties.</p>
+                </div>
+            </div>
+            <div class="image-tile">
+                <div class="image-wrapper"><img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Scientific Research"></div>
+                <div class="tile-content">
+                    <h3>Genetic Engineering</h3>
+                    <p>Direct introduction of desired genes.</p>
+                </div>
+            </div>
+            <div class="image-tile">
+                <div class="image-wrapper"><img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Plant growth"></div>
+                <div class="tile-content">
+                    <h3>Selection</h3>
+                    <p>Choosing best-performing plants to breed.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 7: Hybridisation Deep Dive -->
+<div class="slide-container bleed-image-layout" id="slide7">
+    <div class="content-container">
+        <h2 class="slide-title">Deep Dive: Hybridisation</h2>
+        <div style="margin-top: 20px;">
+            <p style="margin-bottom: 25px;"><strong>What is it?</strong><br>The crossing of two genetically different plants to combine their best traits (e.g., high yield + disease resistance) into a new offspring called a hybrid.</p>
+            <p style="margin-bottom: 25px;"><strong>The Goal</strong><br>To create new varieties that are superior to both parents, often exhibiting "hybrid vigor"—where the offspring performs better than the parents.</p>
+        </div>
+    </div>
+    <div class="image-container">
+        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=1080&q=80" alt="Lush green rolling fields">
+    </div>
+</div>
+
+<!-- Slide 8: Types of Hybridisation -->
+<div class="slide-container" id="slide8">
+    <h2 class="slide-title">Types of Hybridisation</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div style="flex: 2;">
+                <div class="table-layout">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Type</th>
+                                <th>Definition</th>
+                                <th>Examples</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Inter-varietal</td>
+                                <td>Between two different varieties.</td>
+                                <td>High-yield rice, Hybrid maize.</td>
+                            </tr>
+                            <tr>
+                                <td>Inter-specific</td>
+                                <td>Between two species of same genus.</td>
+                                <td>Saccharum sugarcane, Modern wheat.</td>
+                            </tr>
+                            <tr>
+                                <td>Inter-generic</td>
+                                <td>Between species of different genera.</td>
+                                <td>Triticale, Pomato.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div style="flex: 1;">
+                 <div class="image-wrapper" style="height: 350px;">
+                    <img src="https://images.unsplash.com/photo-1563201515-b9e7196191b9?ixlib=rb-1.2.1&auto=format&fit=crop&w=1080&q=80" alt="Corn field">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 9: Breeding -->
+<div class="slide-container" id="slide9">
+    <h2 class="slide-title">Breeding: Selection & Refinement</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div>
+                <h3>A Systematic Process</h3>
+                <p>Plant breeding is the art and science of changing the traits of plants in order to produce desired characteristics.</p>
+                <div class="styled-list">
+                    <ul>
+                        <li><strong>Identify:</strong> Find superior parents.</li>
+                        <li><strong>Cross:</strong> Hybridise to mix genetics.</li>
+                        <li><strong>Select:</strong> Choose best progeny repeatedly.</li>
+                        <li><strong>Stabilize:</strong> Develop pure-breeding lines.</li>
+                    </ul>
+                </div>
+            </div>
+            <div>
+                <div class="image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1595856942698-c6d9d130a042?ixlib=rb-1.2.1&auto=format&fit=crop&w=1080&q=80" alt="Farmer holding soil">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 10: Factors Influencing Improvement -->
+<div class="slide-container" id="slide10">
+    <h2 class="slide-title">Factors Influencing Improvement</h2>
+    <div class="content-area">
+        <div class="factors-grid">
+            <div class="factor-card">
+                <h3>Higher Yield</h3>
+                <p>Increase crop production per unit area.</p>
+            </div>
+            <div class="factor-card">
+                <h3>Improved Quality</h3>
+                <p>Better protein, oil quality, or baking taste.</p>
+            </div>
+            <div class="factor-card">
+                <h3>Biotic Resistance</h3>
+                <p>Defense against insects and diseases.</p>
+            </div>
+            <div class="factor-card">
+                <h3>Abiotic Resistance</h3>
+                <p>Tolerance to drought, salinity, and heat.</p>
+            </div>
+            <div class="factor-card">
+                <h3>Shorter Maturity</h3>
+                <p>Reduces cost and allows multiple harvests.</p>
+            </div>
+            <div class="factor-card">
+                <h3>Wider Adaptability</h3>
+                <p>Thrive in diverse climatic conditions.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 11: Looking Ahead -->
+<div class="slide-container full-bg-image" id="slide11" style="background-image: url('https://images.unsplash.com/photo-1492496913980-501348b61469?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');">
+    <div class="overlay">
+        <h2>The Future of Agriculture</h2>
+        <p style="margin-top: 30px; font-size: 26px;">Crop improvement secures food for future generations, promotes sustainable green practices, and protects our planet.</p>
+    </div>
+</div>
+
+<!-- Slide 12: Thank You -->
+<div class="slide-container thank-you-slide" id="slide12">
+    <div class="content-area">
+        <h2>Thank You!</h2>
+        <p>Grateful for your attention and participation.</p>
+        <p>Wishing you success in your studies!</p>
+    </div>
+</div>
+
+</body>
+</html>
+```
